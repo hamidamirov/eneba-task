@@ -1,48 +1,45 @@
 # KeyHub marketplace demo
 
-An Eneba-inspired digital marketplace demo built for the Eneba internship assignment. It uses React and TypeScript, a PHP REST API, and SQLite. English and Lithuanian are available from the language control. Checkout is simulated, no real money is charged, and all delivered keys are demo values.
+KeyHub is an Eneba-inspired digital marketplace demo for the Eneba internship assignment. It uses React and TypeScript, a PHP REST API, and SQLite. The interface supports English and Lithuanian. Checkout is simulated, no real money is charged, and all delivered keys are demo values.
 
 ## Run locally
 
-Requirements: Node.js 18+, PHP 8.1+ with PDO SQLite enabled.
+Requirements are Node.js 18 or later, PHP 8.1 or later with PDO SQLite enabled, and npm.
 
-1. Open a terminal in this project folder and run `php -S 127.0.0.1:8000 -t backend backend/index.php`.
-2. In a second terminal run `cd frontend`, then `npm ci`, then `npm run dev`.
-3. Open the Vite URL, usually `http://127.0.0.1:5173`.
+1. Open a terminal in the project root and start the API with `php -S 127.0.0.1:8000 -t backend backend/index.php`.
+2. In a second terminal, run `cd frontend`, `npm ci`, then `npm run dev`.
+3. Open the Vite URL shown in the terminal, usually `http://127.0.0.1:5173`.
 
-The Vite development server proxies `/api` requests to PHP. The first API request creates sample catalogue and seller-offer data in `backend/marketplace.sqlite`.
+Vite proxies `/api` requests to the local PHP server. On first startup, the API seeds the sample products and seller offers in `backend/marketplace.sqlite`.
 
-## View the database
+## Local database
 
-The local database file is `backend/marketplace.sqlite`.
+The database file is `backend/marketplace.sqlite`. To inspect it, open DB Browser for SQLite, choose **Open Database**, select the file, then choose **Browse Data** and a table such as `products`, `offers`, `users`, `orders`, or `order_items`.
 
-1. Install/open DB Browser for SQLite.
-2. Choose **Open Database** and select that file.
-3. Choose **Browse Data**, then choose a table such as `products`, `offers`, `users`, `orders`, or `order_items`.
+User passwords are stored as hashes and cannot be viewed in their original form. The database file is git-ignored and is created when the API starts. Orders and users are local demo data.
 
-Passwords in `users` are securely hashed. Their original text cannot be viewed. The database is git-ignored and is created locally when the API starts.
+## Demo behavior and security
 
-## App behavior
-
-- Product search supports partial names and a one-character typo match for longer terms.
-- Product details list multiple sellers. The selected offer and quantity determine the server-calculated demo order total.
-- Registration and sign-in use a PHP session cookie. Order history, checkout, and cancellation are checked by the backend against the signed-in user.
-- Demo checkout creates one demo license key per cart line. It does not collect card data or charge money.
-- Game artwork uses public storefront image URLs. An internet connection is needed to load those images.
-
-## Deployment
-
-The repository includes a Dockerfile and Render Blueprint configuration. Docker image builds can be checked with `docker build -t keyhub-demo .` when Docker Desktop is running. The app uses SQLite inside the service container. The configured free Render service does not provide durable storage for that file, so account and order data may reset after a restart or redeploy. A persistent external database is recommended before using it as a long-lived service.
+- Product search supports partial names and one-character typo tolerance for longer terms.
+- Product details list seller offers. Checkout totals are recalculated by the backend from the selected database offer.
+- A signed-in user is required for checkout, and the backend scopes order history and cancellation to that user.
+- Each purchased product unit receives a distinct demo key. Keys persist in order history and can be copied. Cancelling an order hides its keys.
+- Registration and sign-in use password hashing and PHP session cookies. POST requests require a CSRF token, and authentication attempts are rate limited.
+- The demo does not collect card details or deliver real product licences.
+- Product artwork uses public image URLs, so the browser needs internet access to load it.
 
 ## Checks
 
-- `php -l backend/index.php`
-- `cd frontend && npx tsc --noEmit`
-- A local API integration check covers registration, session, offer-priced checkout, order keys, anonymous order rejection, cancellation, and sign-out.
+From the project root:
 
-## Submission checklist
+```powershell
+php -l backend/index.php
+npm --prefix frontend run build
+docker build -t keyhub-demo .
+```
 
-- Push the current source to the GitHub repository.
-- Deploy the app and record its public URL.
-- Preserve the real AI conversation in a Markdown file or accessible link. Do not invent missing messages. Keep the conversation file local unless you explicitly choose to share it.
-- Reply to the original registration email before the assignment deadline.
+Manual local checks were run with disposable test data for the English and Lithuanian homepage responses, registration and sign-in, session logout, checkout pricing, per-unit key creation and persistence, cancellation, unauthorized checkout, CSRF rejection, login rate limiting, typo search, key copy feedback, and the Docker runtime. There is no automated test suite in the project yet.
+
+## Deployment note
+
+The repository includes a Dockerfile and `render.yaml`. The container uses SQLite at `/var/lib/keyhub/marketplace.sqlite`. The configured free Render service does not provide durable storage for a SQLite file, so account and order data may be lost after a restart or redeploy. Do not use this demo for real payments or real product delivery. Public deployment and GitHub publishing are outside this local verification task and require a separate decision.
