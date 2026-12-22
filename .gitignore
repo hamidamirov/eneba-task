@@ -7,3 +7,5 @@ backend/marketplace.sqlite
 
 *-preview.log
 *-preview-error.log
+backend/*.sqlite*
+.env.*

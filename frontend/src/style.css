@@ -12,3 +12,24 @@
 .loadState{max-width:1260px;min-height:320px;margin:auto;padding:80px 24px;display:grid;place-content:center;justify-items:center;gap:12px;color:#33284c;font-size:17px;font-weight:700;text-align:center}.loadState p{margin:0}.errorState{color:#8f2d27}.errorState button{padding:11px 16px}.keyPanel{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;margin-top:8px;padding:12px;border:1px solid #d9c9f4;border-radius:7px;background:#f8f5ff}.keyPanel>div{display:grid;gap:4px}.keyPanel>div>b{font-size:11px;color:#3b2b59}.keyPanel>div>small{font-size:10px;color:#665b77}.keyPanel code{padding:7px 9px;border-radius:4px;background:#fff;color:#2e2144;font-size:12px;font-weight:700;overflow-wrap:anywhere}.copyKeyButton{min-height:32px;padding:6px 10px;border:0;border-radius:5px;background:#6f2cf4;color:#fff;font-size:11px;font-weight:800;cursor:pointer}.copyKeyButton:hover{background:#5620c7}.confirmationDialog{width:min(650px,100%)}.successMark{background:#e8f7ef;color:#187445}.confirmationMeta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px;padding:12px;border:1px solid var(--line);border-radius:7px;background:#faf9fc}.confirmationMeta>div{display:grid;gap:5px}.confirmationMeta small{color:#625b70;font-size:10px}.confirmationMeta b{font-size:12px;color:var(--ink)}.confirmationItem{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.confirmationItem>img{width:78px;height:50px;object-fit:cover;border-radius:5px}.confirmationItem>div{min-width:0}.confirmationItem>div>b{font-size:13px}.confirmationItem>div>small{display:block;margin-top:4px;color:#514a5e;font-size:11px}.orderLine .keyPanel{width:min(620px,100%)}.orderHeader small,.orderLine small{color:#5d566d}.orderLine .keyHidden{color:#8b352d}.homeEmpty{padding:22px;border:1px dashed #cbbde1;border-radius:8px;color:#514a5e;text-align:center}
 @media(max-width:760px){.confirmationMeta{grid-template-columns:repeat(2,1fr)}.keyPanel{grid-template-columns:1fr auto}.keyPanel>div{grid-column:1/-1}.confirmationDialog{padding:22px}.orderLine .keyPanel{grid-template-columns:1fr auto}}
 @media(max-width:430px){.keyPanel code{font-size:10px}.copyKeyButton{padding:6px}.confirmationMeta{gap:8px;padding:10px}}
+
+.suggestions button span{min-width:0;overflow-wrap:anywhere}
+.suggestions b{color:#211b35;font-size:14px}
+.suggestions small,.suggestions p{color:#51465f;font-size:13px}
+.filterReset{padding:8px 11px;border:1px solid var(--line);border-radius:5px;background:white;color:#5513c6;font-weight:700;font-size:12px}
+.newsletter{margin-inline:0}
+.userMenu summary{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.searchBox input,.orderLine>div,.keyPanel{min-width:0}
+.categoryGrid button,.sectionHeading h2{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .sectionHeading{flex-wrap:wrap}
+ .confirmationItem{grid-template-columns:50px minmax(0,1fr)}
+ .confirmationItem>img{width:50px;height:40px}
+ .userMenu summary{max-width:118px}
+}
+@media(max-width:430px){
+ .orderLine .keyPanel,.confirmationItem .keyPanel{grid-template-columns:minmax(0,1fr)}
+ .keyPanel code,.copyKeyButton{width:100%}
+ .keyPanel code{white-space:normal}
+ .dealBadge{max-width:calc(100% - 8px)}
+}

@@ -20,7 +20,7 @@ User passwords are stored as hashes and cannot be viewed in their original form.
 
 ## Demo behavior and security
 
-- Product search supports partial names and one-character typo tolerance for longer terms.
+- Product search supports partial names and ranked matches with up to two edits for longer words, including adjacent letter swaps.
 - Product details list seller offers. Checkout totals are recalculated by the backend from the selected database offer.
 - A signed-in user is required for checkout, and the backend scopes order history and cancellation to that user.
 - Each purchased product unit receives a distinct demo key. Keys persist in order history and can be copied. Cancelling an order hides its keys.
@@ -40,6 +40,21 @@ docker build -t keyhub-demo .
 
 Manual local checks were run with disposable test data for the English and Lithuanian homepage responses, registration and sign-in, session logout, checkout pricing, per-unit key creation and persistence, cancellation, unauthorized checkout, CSRF rejection, login rate limiting, typo search, key copy feedback, and the Docker runtime. There is no automated test suite in the project yet.
 
+## Architecture and Docker
+
+React handles rendering, catalogue filters and search for the small demo catalogue. PHP serves the REST API and recalculates prices from the selected SQLite offers. Each homepage block gets its data from PHP configuration or a separate catalogue query, and one response delivers the assembled homepage. SQLite keeps local setup simple and stores catalogue, accounts, seller offers and demo orders in one file.
+
+For a local Docker run with SQLite persistence, use:
+
+```powershell
+docker build -t keyhub-demo .
+docker run --rm -p 127.0.0.1:10000:10000 -v keyhub-data:/var/lib/keyhub keyhub-demo
+```
+
+Open [the local Docker site](http://127.0.0.1:10000). The built frontend calls same-origin `/api` routes through Apache. Set `DB_PATH` to an absolute, writable SQLite path if you need to use another file. Mount the directory that holds the file to preserve it between containers.
+
 ## Deployment note
 
 The repository includes a Dockerfile and `render.yaml`. The container uses SQLite at `/var/lib/keyhub/marketplace.sqlite`. The configured free Render service does not provide durable storage for a SQLite file, so account and order data may be lost after a restart or redeploy. Do not use this demo for real payments or real product delivery. Public deployment and GitHub publishing are outside this local verification task and require a separate decision.
+
+For a short-lived review link, the existing Render Blueprint can deploy the app with disposable demo data. For persistence, use a VM with a durable disk and mount it at `/var/lib/keyhub`. The [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/) lists eligible VM and block storage resources, subject to availability and limits. A VM requires HTTPS setup, OS maintenance and backups. Consult [Render's free service limits](https://render.com/docs/free) before choosing the preview option.

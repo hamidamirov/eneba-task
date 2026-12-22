@@ -8,7 +8,7 @@ RUN npm run build
 FROM php:8.3-apache
 RUN a2enmod rewrite
 COPY --from=frontend-build /app/frontend/dist/ /var/www/html/
-COPY backend/ /var/www/html/backend/
+COPY backend/index.php /var/www/html/backend/index.php
 COPY .htaccess /var/www/html/.htaccess
 RUN mkdir -p /var/lib/keyhub && chown -R root:root /var/www/html && chown -R www-data:www-data /var/lib/keyhub
 ENV DB_PATH=/var/lib/keyhub/marketplace.sqlite
