@@ -38,6 +38,7 @@ if ((int)$db->query('SELECT COUNT(*) FROM products')->fetchColumn()===0) {
 }
 $artwork=[
 'Steam Gift Card €20'=>'https://store.fastly.steamstatic.com/public/images/gift/digital_cards_preview.png',
+'PlayStation Store Card €50'=>'https://gmedia.playstation.com/is/image/SIEPDC/gift-cards-digital-card-xf-banner-desktop-02-en-28oct25?$100px$=',
 'Xbox Game Pass Ultimate 3 Months'=>'https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Feature-Xbox-Game-Pass-July25%3AVP1-539x349',
 'Elden Ring'=>'https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg','Cyberpunk 2077: Ultimate Edition'=>'https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg','EA SPORTS FC 25'=>'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2669320/ec3fb7747fd8080ef53d7686e0d98c5abe1f51f1/header.jpg','Red Dead Redemption 2'=>'https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg','Minecraft Java & Bedrock Edition'=>'https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/New_Key-Art_01.jpg','Grand Theft Auto V: Premium Edition'=>'https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg','Hogwarts Legacy'=>'https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg','The Witcher 3: Wild Hunt'=>'https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg','Baldur’s Gate 3'=>'https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg'];
 $updateArtwork=$db->prepare('UPDATE products SET image=? WHERE title=?'); foreach($artwork as $title=>$url) $updateArtwork->execute([$url,$title]);
