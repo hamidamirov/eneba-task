@@ -12,6 +12,10 @@ Requirements: Node.js 18+ and PHP 8.1+ with PDO SQLite enabled.
 
 The API seeds sample products into `backend/marketplace.sqlite` on first request. The Vite proxy forwards `/api` requests to the PHP server.
 
+## Deploy on Render
+
+The repository includes a Dockerfile and `render.yaml` for a single free web service. In Render, choose **New → Blueprint**, connect `hamidamirov/eneba-task`, and apply the `render.yaml` plan. Render will build the React app and serve it with the PHP API from one service. The free instance can sleep when idle, and its local SQLite file is temporary, so demo accounts and orders may reset after a restart or redeploy.
+
 ## Included
 
 - Product marketplace with search, category/platform filters and sorting
@@ -23,4 +27,4 @@ The API seeds sample products into `backend/marketplace.sqlite` on first request
 
 ## Before submission
 
-Push the project to a GitHub repository and deploy both services to a public free-tier host. Configure a same-origin API proxy or set the deployed API URL in the frontend. Keep all payment/key flows marked as demo. Save the complete AI conversation history in `ai-chat-history.md` before emailing the registration contact.
+Submit the GitHub project link and the public Render URL. Save the complete AI conversation history in `ai-chat-history.md` before emailing the registration contact. Keep all payment and key flows marked as demo.
